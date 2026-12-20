@@ -1,4 +1,6 @@
-Unofficial Android build without forced linear filtering. Built by GitHub Actions from source.
+Unofficial Android build of VVVVVV with sharp pixel art and all the niceties of the current desktop build.
+
+The current official Play Store build uses forced linear filtering which cannot be turned off and results in a blurry image. Built by GitHub Actions from source.
 
 Uses the same id (air.com.distractionware.vvvvvvmobile) as the Play Store version, so you will need to uninstall it beforehand.
 
@@ -8,6 +10,10 @@ Uses the same id (air.com.distractionware.vvvvvvmobile) as the Play Store versio
 **Also important:** these apks are unsigned. You will need to sign them yourself, or you will get "App not installed."
 
 [Download unsigned apk from Releases](https://github.com/FutureMillennium/VVVVVV-Android-unofficial/releases)
+
+| blurry official Play Store version v2.2.4 | sharp unofficial Android build v2.4.4 |
+| -------- | ------- |
+| ![](docs/Play_Store_blurry_screenshot.png "A screenshot showing the blurry Play Store version of VVVVVV") | ![](docs/Android_sharp_screenshot.png "A screenshot showing the sharp unofficial Android build of VVVVVV") |
 
 Not endorsed by or affiliated with Terry Cavanagh or any other contributors to VVVVVV.
 
