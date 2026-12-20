@@ -307,8 +307,10 @@ int FILESYSTEM_init(char *argvZero, char* baseDir, char *assetsPath, char* langD
         doesFontsDirExist = true;
     }
 
-    PHYSFS_File* dataZip = PHYSFS_openRead("/apk/assets/data.zip");
-    if (!dataZip || !PHYSFS_mountHandle(dataZip, "data.zip", NULL, 1))
+    //PHYSFS_File* dataZip = PHYSFS_openRead("/apk/assets/data.zip");
+    //if (!dataZip || !PHYSFS_mountHandle(dataZip, "data.zip", NULL, 1))
+    SDL_snprintf(output, sizeof(output), "%s%s", writeDir, "data.zip");
+    if (!PHYSFS_mount(output, NULL, 1))
 #else
     doesLangDirExist = mount_pre_datazip(mainLangDir, "lang", "lang/", langDir);
     vlog_info("Languages directory: %s", mainLangDir);
