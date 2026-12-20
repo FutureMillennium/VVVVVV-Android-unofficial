@@ -1,5 +1,8 @@
 name: CI (Android)
 
+permissions:
+  contents: write
+
 # Only trigger workflow when Android-specific code could have changed.
 # This includes C/C++ files that have __ANDROID__ ifdefs.
 # If adding new ifdefs, make sure to update these lists.
@@ -79,3 +82,19 @@ jobs:
       with:
         name: VVVVVV-Android
         path: "**/*.apk"
+
+    - name: Rename Release APKs
+      run: |
+        mkdir -p release-apks
+        for file in app/build/outputs/apk/release/*.apk; do
+          filename=$(basename "$file")
+          # Replaces the leading "app" with "VVVVVV-<tag>"
+          newname="${filename/#app/VVVVVV-${{ github.ref_name }}}"
+          cp "$file" "release-apks/$newname"
+        done
+
+    - name: Upload to GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: ${{ github.ref_name }}
+        files: release-apks/*.apk
