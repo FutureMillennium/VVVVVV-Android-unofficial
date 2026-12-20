@@ -73,3 +73,9 @@ jobs:
       run: |
         cd ${SRC_DIR_PATH}
         ./gradlew build
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: VVVVVV-Android
+        path: "**/*.apk"
