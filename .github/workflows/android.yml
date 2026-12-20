@@ -8,6 +8,8 @@ permissions:
 # If adding new ifdefs, make sure to update these lists.
 on:
   push:
+    tags:
+      - 'v*' # Triggers when you push a version tag like v2.4.4
     paths:
       - "desktop_version/CMakeLists.txt"
       - "desktop_version/src/ButtonGlyphs.cpp"
@@ -84,16 +86,17 @@ jobs:
         path: "**/*.apk"
 
     - name: Rename Release APKs
+      if: startsWith(github.ref, 'refs/tags/')
       run: |
         mkdir -p release-apks
-        for file in app/build/outputs/apk/release/*.apk; do
+        for file in ${SRC_DIR_PATH}/app/build/outputs/apk/release/*.apk; do
           filename=$(basename "$file")
-          # Replaces the leading "app" with "VVVVVV-<tag>"
           newname="${filename/#app/VVVVVV-${{ github.ref_name }}}"
           cp "$file" "release-apks/$newname"
         done
 
     - name: Upload to GitHub Release
+      if: startsWith(github.ref, 'refs/tags/')
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ github.ref_name }}
