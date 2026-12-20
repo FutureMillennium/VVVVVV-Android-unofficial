@@ -1,3 +1,18 @@
+Unofficial Android build without forced linear filtering. Built by GitHub Actions from source.
+
+Uses the same id (air.com.distractionware.vvvvvvmobile) as the Play Store version, so you will need to uninstall it beforehand.
+
+**Important:** Put the game's data.zip in
+`Android/data/air.com.distractionware.vvvvvvmobile/files/data.zip`
+
+**Also important:** these apks are unsigned. You will need to sign them yourself, or you will get "App not installed."
+
+[Download unsigned apk from Releases](https://github.com/FutureMillennium/VVVVVV-Android-unofficial/releases)
+
+Not endorsed by or affiliated with Terry Cavanagh or any other contributors to VVVVVV.
+
+-------
+
 ![logo](logo.gif "VVVVVV")
 
 This is the source code to VVVVVV, the 2010 indie game by [Terry Cavanagh](http://distractionware.com/), with music by [Magnus Pålsson](http://souleye.madtracker.net/). You can read the [announcement](http://distractionware.com/blog/2020/01/vvvvvv-is-now-open-source/) of the source code release on Terry's blog!
